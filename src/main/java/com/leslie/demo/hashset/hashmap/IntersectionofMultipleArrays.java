@@ -19,7 +19,7 @@ public class IntersectionofMultipleArrays {
                 res.add(entry.getKey());
             }
         }
-        Collections.sort(res);
+        Collections.sort(res); // forgot the api
         return res;
     }
 }

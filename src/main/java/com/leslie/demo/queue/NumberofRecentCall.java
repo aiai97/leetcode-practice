@@ -11,7 +11,7 @@ class RecentCounter {
 
     public int ping(int t) {
         queue.offer(t);
-        while(!queue.isEmpty() && t - queue.peek() > 3000){
+        while(!queue.isEmpty() && t - queue.peek() > 3000){ // do it many times
             queue.poll();
         }
         return queue.size();
