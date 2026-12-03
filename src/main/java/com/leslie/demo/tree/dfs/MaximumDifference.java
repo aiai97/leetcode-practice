@@ -1,5 +1,7 @@
 package com.leslie.demo.tree.dfs;
 
+import com.leslie.demo.tree.done.TreeNode;
+
 public class MaximumDifference {
 }
 /**

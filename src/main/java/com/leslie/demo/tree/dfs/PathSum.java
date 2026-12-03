@@ -1,8 +1,6 @@
 package com.leslie.demo.tree.dfs;
 
 
-import java.util.Stack;
-
 // passed-> no need to do it again
 class PathSumNewestVersion {
     public boolean hasPathSum(TreeNode root, int targetSum) {

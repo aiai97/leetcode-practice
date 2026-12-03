@@ -1,5 +1,7 @@
 package com.leslie.demo.tree.dfs;
 
+import com.leslie.demo.tree.done.TreeNode;
+
 // failed
 public class LowestCommonAncestorofABinaryTree {
     public TreeNode lowestCommonAncestor(TreeNode root, TreeNode p, TreeNode q) {

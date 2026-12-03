@@ -1,4 +1,4 @@
-package com.leslie.demo.tree.dfs;
+package com.leslie.demo.tree.done;
 
 // easy
 public class SameTree {

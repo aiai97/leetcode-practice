@@ -1,5 +1,20 @@
 package com.leslie.demo.tree.dfs;
 
+
+
+class TreeNode{
+    int val;
+    com.leslie.demo.tree.done.TreeNode left;
+    com.leslie.demo.tree.done.TreeNode right;
+    TreeNode(int val){
+        this.val = val;
+    }
+    TreeNode(int val, com.leslie.demo.tree.done.TreeNode left, com.leslie.demo.tree.done.TreeNode right){
+        this.val = val;
+        this.left = left;
+        this.right = right;
+    }
+}
 // faild-> I cannot handle ans variable
 // that is to say, if I could know I should set a regional variable like ans == 0, then I can work it out
 // down direction is better than up direction, I thought if I could calculate the subtrees and then add the root node, but I failed
