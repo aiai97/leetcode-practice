@@ -23,6 +23,7 @@ class ConcurrencyLimiter {
 
  class Main2 {
     public static void main(String[] args) throws InterruptedException {
+        // 4 users -> each user call the limiter concurrently 500 times-> the final counter should be 4 * 500 = 2000
         ConcurrencyLimiter limiter = new ConcurrencyLimiter(1);
         int[] counter = {0};
 
@@ -36,9 +37,19 @@ class ConcurrencyLimiter {
             }
         };
 
+        Runnable task = () ->{
+            try{
+                for (int i = 0; i < 500; i++) {
+                    limiter.run(() -> counter[0]++);
+                }
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            }
+        };
+
         Thread[] threads = new Thread[4];
         for (int i = 0; i < 4; i++) {
-            threads[i] = new Thread(worker);
+            threads[i] = new Thread(task);
             threads[i].start();
         }
         for (Thread thread : threads) {

@@ -36,6 +36,7 @@ class BankAccount {
 
 class Main {
     public static void main(String[] args) throws InterruptedException {
+        // 2 users deposit and withdraw money from the same bank account concurrently.
         BankAccount account = new BankAccount(100000);
 
         // do operation for 1000 times,

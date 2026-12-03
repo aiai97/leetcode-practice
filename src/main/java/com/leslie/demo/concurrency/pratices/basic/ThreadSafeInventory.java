@@ -14,13 +14,13 @@ public class ThreadSafeInventory {
 
     public boolean tryPurchase(int quantity, Runnable onPurchased) {
         this.lock.lock();
-        try{
-            if(this.stock < quantity){
+        try {
+            if(this.stock < quantity) {
                 return false;
             }
             this.stock -= quantity;
-        }finally{
-            lock.unlock();
+        }finally {
+            this.lock.unlock();
         }
         onPurchased.run();
         return true;
@@ -48,31 +48,29 @@ public class ThreadSafeInventory {
 
  class Main1 {
     public static void main(String[] args) throws InterruptedException {
+        // 2 users , buy + sell 500 times concurrently,
+        // the final stock should be 1000 + 2 * (500 * 3 - 500 * 2) = 2000
+
         ThreadSafeInventory inventory = new ThreadSafeInventory(1000);
-        int[] callbackCalls = new int[2]; // each user keep track of how many times the callback is called
+        int[] callbackCalls = new int[2];
 
-        Thread[] buyers = new Thread[2];
-        for (int t = 0; t < 2; t++) {
-            final int buyerId = t;
-            buyers[t] = new Thread(
-                    // for every user, do operation for 500 times,
+        Thread[] users  = new Thread[2];
+        for (int i = 0; i < users.length; i++) {
+            users[i] = new Thread(
                     () -> {
-                for (int i = 0; i < 500; i++) {
-                    inventory.restock(3);
-                    inventory.tryPurchase(2, () -> callbackCalls[buyerId]++);
-                }
-            });
-            buyers[t].start();
-        }
-        for (Thread buyer : buyers) {
-            buyer.join();
+                        for (int j = 0; j < 500; j++) {
+                            inventory.restock(3);
+                            inventory.tryPurchase(2, () -> callbackCalls[0]++);
+                        }
+                    });
+            users[i].start();
         }
 
-        // Each thread restocks 3 units before purchasing 2, so no purchase is
-        // ever rejected and this always prints 1000.
+        for (Thread user : users) {
+            user.join();
+        }
+
         System.out.println(callbackCalls[0] + callbackCalls[1]);
-
-        // Each iteration adds 3 units and removes 2, so this always prints 2000.
         System.out.println(inventory.available());
     }
 }

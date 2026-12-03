@@ -7,7 +7,7 @@ import java.util.Queue;
 
 // passed-> no need to do it again
 
-class TreeNode {
+public class TreeNode {
     int val;
     TreeNode left;
     TreeNode right;
@@ -17,7 +17,7 @@ class TreeNode {
 }
 
 // easy
-public class BinaryTreeRightSideView {
+class BinaryTreeRightSideView {
     public List<Integer> rightSideView(TreeNode root) {
         if(root == null) return new ArrayList<>();
         Queue<TreeNode> queue = new LinkedList<>();
