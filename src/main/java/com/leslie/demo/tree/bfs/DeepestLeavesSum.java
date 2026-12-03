@@ -1,5 +1,7 @@
 package com.leslie.demo.tree.bfs;
 
+import com.leslie.demo.tree.done.BinarytreeBFS.TreeNode;
+
 import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.List;

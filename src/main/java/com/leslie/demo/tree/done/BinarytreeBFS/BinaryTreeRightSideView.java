@@ -1,4 +1,4 @@
-package com.leslie.demo.tree.bfs;
+package com.leslie.demo.tree.done.BinarytreeBFS;
 
 import java.util.ArrayList;
 import java.util.LinkedList;
