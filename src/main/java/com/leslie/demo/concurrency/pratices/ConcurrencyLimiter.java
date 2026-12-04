@@ -27,16 +27,6 @@ class ConcurrencyLimiter {
         ConcurrencyLimiter limiter = new ConcurrencyLimiter(1);
         int[] counter = {0};
 
-        Runnable worker = () -> {
-            try {
-                for (int i = 0; i < 500; i++) {
-                    limiter.run(() -> counter[0]++);
-                }
-            } catch (InterruptedException e) {
-                Thread.currentThread().interrupt();
-            }
-        };
-
         Runnable task = () ->{
             try{
                 for (int i = 0; i < 500; i++) {
