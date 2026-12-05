@@ -26,25 +26,26 @@ class VersionedSignal {
 
 class Main4 {
     public static void main(String[] args) throws InterruptedException {
+        // 2 users -> task: 500 times of signal() -> 1000 signals in total -> awaitNext(999) should return 1000
         VersionedSignal signal = new VersionedSignal();
+       Thread[] users = new Thread[2];
+       Runnable task = () -> {
 
-        Runnable signaler = () -> {
-            for (int i = 0; i < 500; i++) {
-                signal.signal();
-            }
-        };
+           for (int i = 0; i < 500; i++) {
+               signal.signal();
+           }
+       };
 
-        Thread first = new Thread(signaler);
-        Thread second = new Thread(signaler);
+        for (int i = 0; i < users.length; i++) {
+            users[i] = new Thread(task);
+            users[i].start();
+        }
 
-        first.start();
-        second.start();
+        for (Thread user : users) {
+            user.join();
+        }
 
-        first.join();
-        second.join();
-
-        // All 1000 signals have committed, so awaitNext returns without
-        // blocking and this always prints 1000.
-        System.out.println(signal.awaitNext(999));
+        signal.awaitNext(999);
+        System.out.println("awaitNext(999) returns " + signal.currentVersion());
     }
 }
