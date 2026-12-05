@@ -31,40 +31,49 @@ public class ReadWriteCoordinator {
 }
 class Main5 {
     public static void main(String[] args) throws InterruptedException {
+        // 2 writers and 2 readers, each writer writes 500 times, each reader reads 500 times concurrently,
+        // the final value should be 2 * 500 = 1000,
         ReadWriteCoordinator coordinator = new ReadWriteCoordinator();
-        int[] value = new int[1];
+        int[] counter = {0};
 
-        // 1000 writers and 1000 readers, all performed by 2 read threads + 2 write threads
-        // mock 1000 and 1000 users
-        Runnable writer = () -> {
-            for (int i = 0; i < 500; i++) {
-                coordinator.write(() -> value[0]++);
-            }
-        };
-        Runnable reader = () -> {
-            for (int i = 0; i < 500; i++) {
-                coordinator.read(() -> {
-                    int snapshot = value[0];
-                });
+        Runnable writingTask = new Runnable() {
+            @Override
+            public void run() {
+                for (int i = 0; i < 500; i++) {
+                    coordinator.write(() -> {
+                        counter[0]++;
+                    });
+                }
             }
         };
 
-        Thread firstWriter = new Thread(writer);
-        Thread secondWriter = new Thread(writer);
-        Thread firstReader = new Thread(reader);
-        Thread secondReader = new Thread(reader);
+        Runnable readTask = new Runnable() {
+            @Override
+            public void run() {
+                for (int i = 0; i < 500; i++) {
+                    coordinator.read(() -> {
+                        int value = counter[0];
+                    });
+                }
+            }
+        };
 
-        firstWriter.start();
-        secondWriter.start();
-        firstReader.start();
-        secondReader.start();
 
-        firstWriter.join();
-        secondWriter.join();
-        firstReader.join();
-        secondReader.join();
+        Thread writer = new Thread(writingTask);
+        Thread writer2 = new Thread(writingTask);
+        Thread reader = new Thread(readTask);
+        Thread reader2 = new Thread(readTask);
 
-        // Each of the 1000 writes adds 1, so this always prints 1000.
-        System.out.println(value[0]);
+        writer.start();
+        writer2.start();
+        reader.start();
+        reader2.start();
+
+        writer.join();
+        writer2.join();
+        reader.join();
+        reader2.join();
+        System.out.println(counter[0]);
+
     }
 }
