@@ -1,16 +1,16 @@
-package com.leslie.demo.concurrency.pratices.basic;
+package com.leslie.demo.concurrency.pratices.basic.middle;
 
 import java.util.concurrent.locks.ReentrantReadWriteLock;
 
 public class ReadWriteCoordinator {
 
-    final ReentrantReadWriteLock rwl;
+    final ReentrantReadWriteLock rwl; // I didn't use final here, but it should be final because we don't want to change the reference of rwl after initialization
     public ReadWriteCoordinator() {
         rwl = new ReentrantReadWriteLock();
     }
 
     public void read(Runnable readTask) {
-        rwl.readLock().lock();
+        rwl.readLock().lock(); // get read lock
         // readTask.run() performs one read. Do not change or remove this line.
         try {
             readTask.run();
@@ -20,7 +20,7 @@ public class ReadWriteCoordinator {
     }
 
     public void write(Runnable writeTask) {
-        rwl.writeLock().lock();
+        rwl.writeLock().lock(); // get write lock
         // writeTask.run() performs one write. Do not change or remove this line.
         try {
             writeTask.run();

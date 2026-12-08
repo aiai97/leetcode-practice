@@ -2,7 +2,7 @@ package com.leslie.demo.concurrency.pratices;
 
 // failed, I used to implement it with an atomic integer
 class CountDownLatch {
-    private final Object lock = new Object();
+    private final Object lock = new Object(); //didn't use final here, but it should be final because we don't want to change the reference of lock after initialization
     private int count;
 
     public CountDownLatch(int initialCount) {

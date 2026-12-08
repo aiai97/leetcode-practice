@@ -1,4 +1,4 @@
-package com.leslie.demo.concurrency.pratices;
+package com.leslie.demo.concurrency.pratices.basic.todo;
 
 //failed
 class ReusableBarrier {
@@ -22,12 +22,24 @@ class ReusableBarrier {
                 lock.notifyAll();
                 return;
             }
-            //Each thread remembers the generation it entered.
-            // When its observed generation differs from the current generation,
-            // it means its generation has finished, so it no longer needs to wait.
+            // if before while, otherwise, always wait because generation won't be changed
             while (generation == observedGeneration) {
                 lock.wait();
             }
         }
     }
+
+
+//    public void await1() throws InterruptedException {
+//        synchronized(lock){
+//            // < parties, wait
+//            // == parties, exec
+//            curr++;
+//            if(curr < count) lock.wait();
+//            lock.notifyAll();
+//        }
+//    }
+
+
 }
+
