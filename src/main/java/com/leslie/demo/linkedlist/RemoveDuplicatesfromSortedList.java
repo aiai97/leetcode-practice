@@ -2,7 +2,25 @@ package com.leslie.demo.linkedlist;
 
 // easy
 public class RemoveDuplicatesfromSortedList {
+
+    // no need to keep references to dummy node because the reference to head is kept
     public ListNode deleteDuplicates(ListNode head) {
+        ListNode fast = head;
+        ListNode slow = head;
+
+        while(fast != null){
+            ListNode nextNode = fast.next;
+            if(slow.val == fast.val){
+                slow.next = nextNode;
+            }else{
+                slow.next = fast;
+                slow = slow.next;
+            }
+            fast = fast.next;
+        }
+        return head;
+    }
+    public ListNode deleteDuplicates1(ListNode head) {
         if(head == null) return head;
         ListNode dummy = new ListNode(0);
         dummy.next = head;

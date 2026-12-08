@@ -17,7 +17,25 @@ public class SwapNodesinPairs {
 
 // Passed, but I need to do it again
 class Solution2 {
+
     public ListNode swapPairs(ListNode head) {
+        ListNode dummy = new ListNode(0);
+        dummy.next = head;
+        ListNode prev = dummy;
+        ListNode curr = head;
+        while(curr != null && curr.next != null){
+            ListNode nextNode = curr.next;
+            ListNode nextLoopNode = curr.next.next;
+            prev.next = nextNode;
+            nextNode.next = curr;
+            curr.next = nextLoopNode;
+            prev = curr;
+            curr = nextLoopNode;
+        }
+
+        return dummy.next;
+    }
+    public ListNode swapPairs1(ListNode head) {
         if(head == null || head.next == null) return head;
         ListNode dummyNode = new ListNode(0);
         dummyNode.next = head;
