@@ -13,6 +13,7 @@ public class Alert {
 class AlertFormater{
     public String format(Alert alert) {
 //        return "[" + alert.severity + "] " + alert.message;
+        return "";
     }
 }
 
@@ -22,7 +23,7 @@ class AlertSender{
     public void send(Alert alert) {
         // Logic to send the alert (e.g., email, SMS, etc.)
 
-        System.out.println("Sending alert: " + alert.message);
+//        System.out.println("Sending alert: " + alert.message);
     }
 
     public String preview(String message, String severity) {

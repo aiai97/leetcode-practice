@@ -2,6 +2,7 @@ package com.leslie.demo.dynamicprogramming.direction1;
 
 
 import java.util.HashMap;
+import java.util.Map;
 
 // easy -> passed
 public class MinCostClimbingStairs {
@@ -17,21 +18,18 @@ public class MinCostClimbingStairs {
 }
 // easy -> passed
 class Solution {
-    HashMap<Integer,Integer> memo;
+    Map<Integer, Integer> memo = new HashMap<>();
+
     public int minCostClimbingStairs(int[] cost) {
-        memo = new HashMap<>();
-        return dfs(cost.length, cost);
+        return dp(cost.length, cost);
     }
 
-    private int dfs(int i,int[] cost){
+    public int dp(int i, int[] cost) {
         if(i <= 1) return 0;
 
-        if(memo.containsKey(i)){
-            return memo.get(i);
-        }
-        int minCost = Math.min(dfs(i-1,cost) + cost[i-1], dfs(i-2,cost) + cost[i-2]);
-        memo.put(i,minCost);
+        if(memo.containsKey(i)) return memo.get(i);
 
-        return minCost;
+        memo.put(i,Math.min(cost[i-1] + dp(i-1,cost), cost[i-2]+dp(i-2,cost)));
+        return memo.get(i);
     }
 }

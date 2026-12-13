@@ -3,23 +3,22 @@ package com.leslie.demo.dynamicprogramming.direction1;
 import java.util.HashMap;
 
 
-//  failed -> need to do it again
+//  pass
 public class HouseRobber {
     public int rob(int[] nums) {
         int n = nums.length;
-        int[] dp = new int[n];
-        dp[0] = nums[0]; // I usually failed at initial values
-        // at house i, how much at most I can rob
-        if(n >= 2) dp[1] =  Math.max(nums[0],nums[1]);
-        for (int i = 2; i < nums.length; i++) {
-            dp[i] = Math.max(dp[i-2]+nums[i],dp[i-1]);
+        if(n == 1) return nums[0];
+
+        int[] res = new int[n];
+        res[0] = nums[0];
+        res[1] = Math.max(nums[0],nums[1]);
+        for(int i = 2; i < n; i++){
+            res[i] =  Math.max(res[i-1],res[i-2]+nums[i]);
         }
-        return dp[n-1];
+        return res[n-1];
     }
 }
 
-
-//passed
 class HouseRobberDPSolution {
     HashMap<Integer,Integer> memo;
     public int rob(int[] nums) {
@@ -28,7 +27,7 @@ class HouseRobberDPSolution {
     }
 
     private int dp(int i, int[] nums){
-        if(i == 0) return nums[i];
+        if(i == 0) return nums[i]; // failed, the index
         if(i == 1) return Math.max(nums[0],nums[1]);
         if(memo.containsKey(i)){
             return memo.get(i);

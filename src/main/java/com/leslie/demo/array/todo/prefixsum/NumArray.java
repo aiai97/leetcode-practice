@@ -1,4 +1,4 @@
-package com.leslie.demo.array.done.prefixsum;
+package com.leslie.demo.array.todo.prefixsum;
 
 
 class NumArray {

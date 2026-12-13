@@ -1,10 +1,11 @@
-package com.leslie.demo.array.done.prefixsum;
+package com.leslie.demo.array.todo.prefixsum;
 
 import java.util.HashMap;
 import java.util.Map;
 
-// passs
+// pass
 //https://leetcode.com/problems/count-number-of-nice-subarrays/
+// Prefix[left-1]=Prefix[right]-k
 public class CountNumberofNiceSubarrays {
     public int numberOfSubarrays(int[] nums, int k) {
         Map<Integer,Integer> map = new HashMap();
