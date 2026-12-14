@@ -22,3 +22,38 @@ public class SolvingQuestionsWithBrainpower {
         return memo.get(i);
     }
 }
+
+class Solution2 {
+    public long mostPoints(int[][] questions) {
+        int n = questions.length;
+        long[] dp = new long[n + 1];
+
+        for (int i = 0; i < n; i++) {
+            int j = Math.min(i + questions[i][1] + 1, n);
+
+            // Option 1: skip the current question
+            dp[i + 1] = Math.max(dp[i + 1], dp[i]); // i+1， go to next step
+
+            // Option 2: solve the current question
+            dp[j] = Math.max(dp[j], dp[i] + questions[i][0]);
+        }
+
+        return dp[n];
+    }
+}
+
+class Solution3 {
+    public long mostPoints(int[][] questions) {
+        int n = questions.length;
+        long[] dp = new long[n + 1]; // n + 1 to avoid out of bounds
+
+        for (int i = n - 1; i >= 0; i--) {
+            int j = i + questions[i][1] + 1;
+            // need to make sure we don't go out of bounds
+            dp[i] = Math.max(questions[i][0] + dp[Math.min(j, n)], dp[i + 1]);
+        }
+
+        return dp[0];
+    }
+}
+

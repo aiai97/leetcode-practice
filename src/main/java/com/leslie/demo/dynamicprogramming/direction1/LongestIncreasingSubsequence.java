@@ -4,11 +4,8 @@ import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
 
+// pass it although I need test cases
 public class LongestIncreasingSubsequence {
-}
-
-
-class Solution1 {
     public int lengthOfLIS(int[] nums) {
         int n = nums.length;
         int[] res = new int[n];
@@ -28,7 +25,9 @@ class Solution1 {
         return result;
     }
 }
-// thank God. I wrote it down correctly.
+// thank God. I have understood it.
+//It has no edge cases.
+//Every node should have an initial value.
 class LongestIncreasingSubsequenceDPSolution {
     Map<Integer, Integer> memo = new HashMap<>();
 
