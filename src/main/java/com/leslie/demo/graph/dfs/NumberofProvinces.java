@@ -22,7 +22,7 @@ class NumberofProvinces {
     private void buildGraph(int[][] isConnected){
         for(int i = 0; i < isConnected.length;i++){
             map.putIfAbsent(i,new ArrayList<Integer>()); // here failed, putIfAbsent, not put
-            for(int j = 0; j < isConnected[0].length;j++){
+            for(int j = i+1; j < isConnected[0].length;j++){
                 map.putIfAbsent(j,new ArrayList<Integer>());
                 if(isConnected[i][j] == 1 && i != j){ // typo, == 1
                     map.get(i).add(j);
