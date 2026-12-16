@@ -18,6 +18,7 @@ class State{
         this.step = step;
     }
 }
+
 class ShortestPathinBinaryMatrix {
     int[][] directions = new int[][]{{1,0},{-1,0},{0,1},{0,-1},{1,1},{1,-1},{-1,1},{-1,-1}};
     private boolean isValidCell(int row, int col, int[][] grid){
