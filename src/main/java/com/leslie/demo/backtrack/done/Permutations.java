@@ -1,12 +1,10 @@
-package com.leslie.demo.backtrack;
+package com.leslie.demo.backtrack.done;
 
 import java.util.ArrayList;
 import java.util.List;
 
+// pass
 public class Permutations {
-}
-// in the morning I failed, in the afternoon I succeeded.
-class Solution {
     public List<List<Integer>> permute(int[] nums) {
         List<List<Integer>> res = new ArrayList();
         backtrack(nums,new ArrayList<Integer>(),res);
@@ -15,7 +13,7 @@ class Solution {
 
     private void backtrack(int[] nums,List<Integer> curr,List<List<Integer>> res){
         if(curr.size() == nums.length){
-            res.add(new ArrayList<>(curr)); // failed before in copying the list
+            res.add(new ArrayList<>(curr));
             return;
         }
 
