@@ -3,5 +3,9 @@ Errors caused by misreading the problem statement won't be counted either, as th
 
 
 max heap: new PriorityQueue(Comparator.reverseOrder());
-add remove peek size 
+add remove peek size
+PriorityQueue<Integer> heap = new PriorityQueue<>((a, b) -> count.get(a) - count.get(b));
+for(int n: count.keySet()){
+heap.add(n);
+}
 

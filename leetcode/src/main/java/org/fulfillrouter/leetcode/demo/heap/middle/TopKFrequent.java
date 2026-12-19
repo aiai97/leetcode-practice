@@ -1,4 +1,4 @@
-package org.fulfillrouter.leetcode.demo.hashset.todo;
+package org.fulfillrouter.leetcode.demo.heap.middle;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -12,22 +12,18 @@ public class TopKFrequent {
             count.put(num, count.getOrDefault(num, 0)+1);
         }
 
-        // failed cannot think of this comparator
-        PriorityQueue<Integer> minHeap = new PriorityQueue<>(
-                (n1,n2)->count.get(n1)- count.get(n2)
-        );
+        PriorityQueue<Integer> heap = new PriorityQueue<>((a, b) -> count.get(a) - count.get(b));
         for(int n: count.keySet()){
-            minHeap.add(n);
-            if(minHeap.size() > k) minHeap.poll();
+            heap.add(n);
+            if(heap.size() > k){
+                heap.remove();
+            }
         }
-
 
         int[] top = new int[k];
-        for(int i = k - 1; i >= 0; i--){
-            // heap: add + poll, while deque: offer + poll
-            top[i] = minHeap.poll();
+        for(int i = k-1; i >= 0; --i){
+            top[i] = heap.remove();
         }
-
         return top;
     }
 }
