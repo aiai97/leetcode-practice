@@ -11,6 +11,7 @@
     <groupId>org.fulfillrouter</groupId>
     <artifactId>demo1</artifactId>
     <version>0.0.1-SNAPSHOT</version>
+    <packaging>pom</packaging>
     <name>demo1</name>
     <description>demo1</description>
     <url/>
@@ -20,6 +21,7 @@
     <developers>
         <developer/>
     </developers>
+
     <scm>
         <connection/>
         <developerConnection/>
