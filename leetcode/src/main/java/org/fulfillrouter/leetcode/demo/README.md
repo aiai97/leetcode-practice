@@ -17,6 +17,7 @@ stack
 push + pop , empty , peek
 
 
+Collections.reverse(currLayer);
 
 
 
