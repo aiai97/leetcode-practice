@@ -1,4 +1,4 @@
-package org.fulfillrouter.leetcode.demo.stack.middle;
+package org.fulfillrouter.leetcode.demo.stack.done;
 
 
 import java.util.Stack;
@@ -14,8 +14,8 @@ public class BackspaceStringCompare {
         for(char ch:str.toCharArray()){
             if(ch != '#'){
                 sb.append(ch);
-            }else if(sb.length() > 0){ // failed, I didn't check the length of sb
-                sb.deleteCharAt(sb.length() - 1);
+            }else if(sb.length() > 0){
+                sb.deleteCharAt(sb.length()-1);
             }
         }
         return sb.toString();

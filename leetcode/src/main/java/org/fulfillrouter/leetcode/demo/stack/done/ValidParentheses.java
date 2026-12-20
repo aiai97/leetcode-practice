@@ -17,13 +17,13 @@ public class ValidParentheses {
             if(map.containsKey(ch)){
                 stack.push(ch);
             }else{
-                if(stack.isEmpty()) return false;
-                Character previousChar = stack.pop();
-                if((char)map.get(previousChar) != ch) return false;
+                if(stack.isEmpty() || map.get(stack.peek()) != ch) return false;
+                stack.pop();
             }
         }
         return stack.isEmpty();
     }
+
     public boolean isValid1(String s) {
         Map<Character,Character> map = new HashMap<>();
         map.put('(',')');

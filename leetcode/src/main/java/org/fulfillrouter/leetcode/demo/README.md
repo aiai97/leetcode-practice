@@ -9,3 +9,16 @@ for(int n: count.keySet()){
 heap.add(n);
 }
 
+
+stringbuilder: new StringBuilder();
+deleteCharAt, append, toString,length,charAt
+
+stack
+push + pop , empty , peek
+
+
+
+
+
+
+

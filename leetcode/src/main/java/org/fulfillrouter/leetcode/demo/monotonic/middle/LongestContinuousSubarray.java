@@ -1,10 +1,11 @@
-package org.fulfillrouter.leetcode.demo.monotonic;
+package org.fulfillrouter.leetcode.demo.monotonic.middle;
 
 import java.util.ArrayDeque;
 import java.util.Deque;
-// failed
+
 public class LongestContinuousSubarray {
 }
+// try it next time
 //https://leetcode.com/problems/longest-continuous-subarray-with-absolute-diff-less-than-or-equal-to-limit/
 class Solution2 {
     public int longestSubarray(int[] nums, int limit) {
@@ -23,8 +24,6 @@ class Solution2 {
             decreasingQueue.offerLast(i);
             increasingQueue.offerLast(i);
             while(nums[decreasingQueue.peekFirst()]- nums[increasingQueue.peekFirst()] > limit){
-                // failed in checking valid window
-                // left represents the earliest position that can still remain in the current window.
                 if (decreasingQueue.peekFirst() == left) {
                     decreasingQueue.pollFirst();
                 }
