@@ -1,4 +1,4 @@
-package org.fulfillrouter.leetcode.demo.tree.done;
+package org.fulfillrouter.leetcode.demo.tree.done.dfs;
 
 
 import java.util.Stack;
@@ -23,32 +23,14 @@ public class MaximumDepthofBinaryTree {
 //https://leetcode.com/problems/maximum-depth-of-binary-tree/description/
     // passed -> no need to do it again
     // I am so happy because I can solve it without looking at the answers
-class TreeNode{
-    int val;
-    TreeNode left;
-    TreeNode right;
-    TreeNode(int val){
-        this.val = val;
-    }
-    TreeNode(int val, TreeNode left, TreeNode right){
-        this.val = val;
-        this.left = left;
-        this.right = right;
-    }
-}
 
 // easy
 class Solution {
     public int maxDepth(TreeNode root) {
-        return dfs(root);
-    }
-
-    private int dfs(TreeNode node){
-        if(node == null) return 0;
-        return Math.max(dfs(node.right),dfs(node.left))+1;
+        if(root == null) return 0;
+        return Math.max(maxDepth(root.left), maxDepth(root.right)) + 1;
     }
 }
-
 
 class Pair {
     TreeNode node;

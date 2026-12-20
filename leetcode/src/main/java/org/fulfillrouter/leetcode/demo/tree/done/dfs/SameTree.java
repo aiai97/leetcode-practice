@@ -1,4 +1,4 @@
-package org.fulfillrouter.leetcode.demo.tree.done;
+package org.fulfillrouter.leetcode.demo.tree.done.dfs;
 
 // easy
 public class SameTree {
