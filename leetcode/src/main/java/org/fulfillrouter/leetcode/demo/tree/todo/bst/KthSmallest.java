@@ -1,5 +1,7 @@
 package org.fulfillrouter.leetcode.demo.tree.todo.bst;
 
+import org.fulfillrouter.leetcode.demo.tree.middle.TreeNode;
+
 // failed -> no need to do operations for every node-> global res is fine based on conditions
 public class KthSmallest {
     int count = 0;
