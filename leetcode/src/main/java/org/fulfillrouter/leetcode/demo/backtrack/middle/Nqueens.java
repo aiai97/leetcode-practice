@@ -1,4 +1,4 @@
-package org.fulfillrouter.leetcode.demo.backtrack;
+package org.fulfillrouter.leetcode.demo.backtrack.middle;
 
 import java.util.HashSet;
 import java.util.Set;
@@ -21,7 +21,6 @@ public class Nqueens {
         }
 
         int count = 0;
-
         for (int col = 0; col < n; col++) {
 
             int d1 = row - col; // failed here because I didn't consider the negative value
