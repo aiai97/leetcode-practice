@@ -1,4 +1,4 @@
-package org.fulfillrouter.leetcode.demo.graph.dfs;
+package org.fulfillrouter.leetcode.demo.graph.done.bfs;
 
 // failed -> need to do it again
 

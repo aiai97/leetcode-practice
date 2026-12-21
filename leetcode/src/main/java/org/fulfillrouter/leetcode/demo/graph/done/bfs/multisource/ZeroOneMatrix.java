@@ -1,4 +1,4 @@
-package org.fulfillrouter.leetcode.demo.graph.bfs.multisource;
+package org.fulfillrouter.leetcode.demo.graph.done.bfs.multisource;
 
 // pass， but I wish I could optimize it to use less space
 
