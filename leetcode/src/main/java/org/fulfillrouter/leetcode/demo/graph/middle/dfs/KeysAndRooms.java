@@ -1,4 +1,4 @@
-package org.fulfillrouter.leetcode.demo.graph.dfs;
+package org.fulfillrouter.leetcode.demo.graph.middle.dfs;
 
 
 import java.util.*;

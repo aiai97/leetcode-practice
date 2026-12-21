@@ -1,11 +1,10 @@
-package org.fulfillrouter.leetcode.demo.graph.dfs;
+package org.fulfillrouter.leetcode.demo.graph.middle.dfs;
 
 import java.util.*;
 
-// failed
 public class ReorderRoutes {
     Set<String> roads = new HashSet<>();
-    Map<Integer, List<Integer>> graph = new HashMap<>();;
+    Map<Integer, List<Integer>> graph = new HashMap<>();
     Set<Integer> seen = new HashSet<>();
 
     public int minReorder(int n, int[][] connections) {
@@ -24,17 +23,16 @@ public class ReorderRoutes {
         return dfs(0);
     }
 
+    // need to rewrite to verify
     public int dfs(int node) {
         int ans = 0;
         for(int neighbor:graph.get(node)){
-            if(!seen.contains(neighbor)){
-                // failed，need to check whether the road node has been reversed or not
-                if(roads.contains(convertToHash(node,neighbor))){
-                    ans++;
-                }
-                seen.add(neighbor);
-                ans += dfs(neighbor);
+            if(seen.contains(neighbor)) continue;
+            if(roads.contains(convertToHash(node,neighbor))){
+                ans++;
             }
+            seen.add(neighbor);
+            ans += dfs(neighbor);
         }
 
         return ans;

@@ -1,10 +1,11 @@
-package org.fulfillrouter.leetcode.demo.graph.dfs;
+package org.fulfillrouter.leetcode.demo.graph.done.dfs;
 // will do it again because I focus on optimization
 
+// every cell finish its recursion and get back whether it has been finished
 class  NumberofIslands {
     // int[][] seen = new int[][];
     // int[] directions = new int[]{[0,1],[0,-1],[1,0],[-1,0]};
-    int[][] directions = new int[][]{{0, 1}, {1, 0}, {0, -1}, {-1, 0}}; // failed in initialization
+    int[][] directions = new int[][]{{0, 1}, {1, 0}, {0, -1}, {-1, 0}};
 
     public int numIslands(char[][] grid) {
         int count = 0;

@@ -1,4 +1,4 @@
-package org.fulfillrouter.leetcode.demo.graph.dfs;
+package org.fulfillrouter.leetcode.demo.graph.done.dfs;
 
 import java.util.*;
 
@@ -9,22 +9,20 @@ class NumberofProvinces {
         buildGraph(isConnected);
         int count = 0;
         for(int i = 0; i < isConnected.length;i++){
-            if(seen.contains(i)) continue; // failed, need to do it again
-            count++;
+            if(seen.contains(i)) continue;
             seen.add(i);
             dfs(i,isConnected);
+            count++;
         }
         return count;
     }
 
-
-
     private void buildGraph(int[][] isConnected){
         for(int i = 0; i < isConnected.length;i++){
-            map.putIfAbsent(i,new ArrayList<Integer>()); // here failed, putIfAbsent, not put
+            map.putIfAbsent(i,new ArrayList<Integer>());
             for(int j = i+1; j < isConnected[0].length;j++){
                 map.putIfAbsent(j,new ArrayList<Integer>());
-                if(isConnected[i][j] == 1 && i != j){ // typo, == 1
+                if(isConnected[i][j] == 1 && i != j){
                     map.get(i).add(j);
                     map.get(j).add(i);
                 }
@@ -34,7 +32,7 @@ class NumberofProvinces {
 
     private void dfs(int i, int[][] isConnected){
         for(int neighbor:map.get(i)){
-            if(seen.contains(neighbor)) continue;
+            if(seen.contains(neighbor)) continue; // prevent
             seen.add(neighbor);
             dfs(neighbor,isConnected);
         }
