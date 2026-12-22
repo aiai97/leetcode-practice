@@ -1,4 +1,4 @@
-package org.fulfillrouter.leetcode.demo.dynamicprogramming.direction1;
+package org.fulfillrouter.leetcode.demo.dynamicprogramming.done.direction1;
 
 // failed
 public class Tribonacci {

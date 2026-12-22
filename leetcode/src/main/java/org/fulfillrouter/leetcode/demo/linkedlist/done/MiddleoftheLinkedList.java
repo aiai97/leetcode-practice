@@ -1,5 +1,14 @@
-package org.fulfillrouter.leetcode.demo.linkedlist;
+package org.fulfillrouter.leetcode.demo.linkedlist.done;
 
+
+class ListNode {
+    int val;
+    ListNode next;
+    ListNode(int x) {
+        val = x;
+        next = null;
+    }
+}
 // easy
 public class MiddleoftheLinkedList {
 

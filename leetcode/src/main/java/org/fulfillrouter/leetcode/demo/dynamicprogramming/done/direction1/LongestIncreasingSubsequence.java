@@ -1,4 +1,4 @@
-package org.fulfillrouter.leetcode.demo.dynamicprogramming.direction1;
+package org.fulfillrouter.leetcode.demo.dynamicprogramming.done.direction1;
 
 import java.util.Arrays;
 import java.util.HashMap;

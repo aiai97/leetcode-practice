@@ -1,11 +1,10 @@
-package org.fulfillrouter.leetcode.demo.dynamicprogramming.direction1;
+package org.fulfillrouter.leetcode.demo.dynamicprogramming.done.direction1;
 
 import java.util.Arrays;
 
 public class CoinChange {
 }
 
-//failed -> 1~amount,
 class Solution22 {
     public int coinChange(int[] coins, int amount) {
         // dp[], dp[i], to reach i, the mini
