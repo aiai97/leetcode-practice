@@ -4,12 +4,12 @@ package org.fulfillrouter.leetcode.demo.hashmap.done;
 public class CheckIfTheSentenceIsPangram {
 
     public boolean checkIfPangram(String sentence) {
-        int[] res = new int[26];
-        for(char ch:sentence.toCharArray()){
-            res[ch-'a'] = 1;
+        boolean[] res = new boolean[26];
+        for(char ch: sentence.toCharArray()){
+            res[ch - 'a'] = true;
         }
-        for(int num:res){
-            if(num == 0) return false;
+        for(boolean flag:res){
+            if(!flag) return false;
         }
         return true;
     }

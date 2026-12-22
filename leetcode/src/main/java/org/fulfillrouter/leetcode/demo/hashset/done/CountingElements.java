@@ -9,13 +9,13 @@ public class CountingElements {
     public int countElements(int[] arr) {
         int count = 0;
         Set<Integer> seen = new HashSet<>();
-        for(int num: arr){
+
+        for(int num:arr){
             seen.add(num);
         }
-        for(int i=0; i<arr.length;i++){
-            if(seen.contains(arr[i]+1)){
-                count++;
-            }
+
+        for(int num:arr){
+            if(seen.contains(num + 1)) count++;
         }
         return count;
     }
